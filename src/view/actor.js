@@ -3,11 +3,8 @@ import { RIGS, solve, regrip, skin, tail, bind, weights, PN, xp } from './rig.js
 import { sample, gait, guard, stand, mirror, ovh, wdir, wguard, REST } from './anim.js';
 import { trs, mulT, sin, cos, exp, lerp, wrapA, max, min, PI, sat } from '../core/math.js';
 // which part of a model swings loose: distance test in model space, 0 fixed .. 1 fully loose
-const TAILS = {
-  maren: p => p[0] < -.24 && p[2] < 3.06 && p[2] > 2.0 && Math.abs(p[1]) < .16 ? sat((-.24 - p[0]) * 9) * sat((3.05 - p[2]) * 5) : 0, pim: p => coat(p, 1.15, .62), saltwife: p => coat(p, 2.0, .70), celadon: p => p[0] < -.26 && p[2] < 2.95 && p[2] > 1.2 ? sat((-.26 - p[0]) * 8) * sat((2.95 - p[2]) * 2) : 0,
-};
-const coat = (p, top, bot) => p[2] < top && p[2] > bot && p[0] < .05 ? sat((top - p[2]) / (top - bot)) * sat((.05 - p[0]) * 5) * .85 : 0;
-export const skinOf = name => { const k = name.slice(2); if (!name.startsWith('c_') || !RIGS[k]) return null; return m => weights(RIGS[k], m.pos, m.n, m.b0 || m.bb.slice(0, 3), [m.bb[3] - m.bb[0], m.bb[4] - m.bb[1], m.bb[5] - m.bb[2]], TAILS[k]); };
+const cloak = (p, g) => { const t = g.tail; if (!t || p[2] > t.j[2] - .06) return 0; const back = -t.j[0] - .07; return p[0] > -back ? 0 : sat((-back - p[0]) * 14) * sat((t.j[2] - .06 - p[2]) / (t.l * .30)); };
+export const skinOf = name => { const k = name.slice(2); if (!name.startsWith('c_') || !RIGS[k]) return null; return m => weights(RIGS[k], m.pos, m.n, m.b0 || m.bb.slice(0, 3), [m.bb[3] - m.bb[0], m.bb[4] - m.bb[1], m.bb[5] - m.bb[2]], cloak); };
 const tmp = new Float64Array(PN), tmp2 = new Float64Array(PN);
 export class Actor {
   constructor(kind) { this.kind = kind; this.g = RIGS[kind]; bind(this.g); this.pose = Float64Array.from(guard); this.now = new Float32Array(192); this.old = new Float32Array(192); this.F = []; this.st = {}; this.yaw = null; this.fresh = true; this.ph = Math.random(); this.t = Math.random() * 9; this.mk = 0; }

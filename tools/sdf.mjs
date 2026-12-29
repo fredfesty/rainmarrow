@@ -183,7 +183,7 @@ export function field(f, b, h = 0.01) {
   }, b);
 }
 // lofted body along x: half width w(x), top t(x), bottom u(x), superellipse exponent e
-export function loft(x0, x1, w, t, u, e = 2.4, ex = null) {
+export function keep(x0, x1, w, t, u, e = 2.4, ex = null) {
   const W = curve(w), T = curve(t), U = curve(u), E = ex ? curve(ex) : null;
   let my = 0, z0 = 1e9, z1 = -1e9;
   for (let i = 0; i <= 64; i++) { const x = lerp(x0, x1, i / 64); my = max(my, W(x)); z0 = min(z0, U(x)); z1 = max(z1, T(x)); }

@@ -21,8 +21,8 @@ export class Story {
   scene(dt, o = {}) {
     const S = this.S, R = S.R, q = this.q, fx = S.fx; S.t += dt; this.t += dt; this.W.t += dt; S.flash = 0; if (this.wet) this.rain(dt, this.wet); fx.update(dt); R.begin(); S.set.draw(R, S.t, q.x, this.W, fx, dt); const l = this.line, who = l && l[0], talking = l && this.lt * CPS < l[1].length;
     for (const id in this.P) {
-      const p = this.P[id], a = p.a, s = p.s, H = HEROES[id], F = FOES[id], pp = p.pose, br = pp === 'brolly'; s.x = p.x; s.y = p.y; s.z = 0; s.yaw = p.f > 0 ? -.55 : PI + .55; if (pp === 'doze') s.yaw = p.f > 0 ? -.1 : PI + .1; s.still = br ? 'hips' : pp; s.move = null; s.t = pp === 'taunt' ? (S.t * .5) % 1 : 0; s.size = H ? H.size || 1 : F.size || 1; s.talk = who === id && talking ? 1 : 0; s.fast = 9; s.turn = 6; s.wind = q.set === 'barge' ? -2 : q.set === 'loft' ? -1 : 0; a.update(s, dt); const t = H ? H.tint : F.tint && F.tint[0]; a.draw(R, t ? { tint: t[0], tint2: t[1] } : null); const w = H ? H.hold : F.hold;
-      if (br) { const h = a.hand(-1); R.mesh('i_brollyo', trs(h[3], h[7] + .05, h[11] + .35, 0, -PI / 2 + .16, 0, 1.05), null); } else if (w && !(id === 'pim' && q.brolly)) { if (pp === 'sitK') R.mesh('i_' + w, trs(p.x - p.f * 1.0, p.y - .8, .14, p.f > 0 ? -.3 + PI : .3, 0, 0, 1), null); else R.mesh('i_' + w, mulT(a.F[1], trs(-.36, .1, -.1, .5, -1.15, 0, s.size * .9)), null); }
+      const p = this.P[id], a = p.a, s = p.s, H = HEROES[id], F = FOES[id], pp = p.pose, br = pp === 'spear'; s.x = p.x; s.y = p.y; s.z = 0; s.yaw = p.f > 0 ? -.55 : PI + .55; if (pp === 'doze') s.yaw = p.f > 0 ? -.1 : PI + .1; s.still = br ? 'hips' : pp; s.move = null; s.t = pp === 'taunt' ? (S.t * .5) % 1 : 0; s.size = H ? H.size || 1 : F.size || 1; s.talk = who === id && talking ? 1 : 0; s.fast = 9; s.turn = 6; s.wind = q.set === 'spine' ? -2 : q.set === 'keep' ? -1 : 0; a.update(s, dt); const t = H ? H.tint : F.tint && F.tint[0]; a.draw(R, t ? { tint: t[0], tint2: t[1] } : null); const w = H ? H.hold : F.hold;
+      if (br) { const h = a.hand(-1); R.mesh('i_spear', trs(h[3], h[7] - .02, h[11] - .1, 0, -PI / 2 + .05, 0, 1.0), null); } else if (w) { if (pp === 'sitK') R.mesh('i_' + w, trs(p.x - p.f * 1.0, p.y - .8, .14, p.f > 0 ? -.3 + PI : .3, 0, 0, 1), null); else R.mesh('i_' + w, mulT(a.F[1], trs(-.36, .1, -.1, .5, -1.15, 0, s.size * .9)), null); }
       const k = o.k ?? 1; R.light(p.x, p.y - 2.8, 3.6, 5.6, 5 * k, 4.4 * k, 3.8 * k, 0);
     }
     if (q.sprout) { const u = smooth(0, 1, sat((this.t - 1) / 5)); R.mesh('d_fern', trs(q.sprout[0], q.sprout[1], .02, this.t * .04, 0, 0, .06 + .5 * u), { tint: [.16, .40, .06], wobble: .1 }); R.light(q.sprout[0], q.sprout[1] - .8, 2, 4, 5 * u, 10 * u, 3 * u); } if (o.draw) o.draw(R); fx.draw(R, q.x, 0, dt);
@@ -40,7 +40,7 @@ export class Story {
 }
 // the light under a wet sky; on the last evening the sun comes in underneath it
 export function wetLight(E, set) {
-  const sun = set === 'sea' ? 1 : set === 'loft' ? .7 : .25, m = (a, b, k = .82) => a.map((v, i) => lerp(v, b[i], k)), L = [-.62, -.42, .40], n = Math.hypot(...L);
+  const sun = set === 'sea' ? 1 : set === 'keep' ? .7 : .25, m = (a, b, k = .82) => a.map((v, i) => lerp(v, b[i], k)), L = [-.62, -.42, .40], n = Math.hypot(...L);
   return { L: m(E.L, L.map(v => v / n), .9), key: m(E.key, [1.4 + 3.2 * sun, 1.5 + 1.5 * sun, 1.7 + .1 * sun]), sky: m(E.sky, [.30, .38, .50]), gnd: m(E.gnd, [.13, .14, .14]), skZ: m(E.skZ, [.07, .10, .17]), skH: m(E.skH, [.36 + .55 * sun, .42 + .14 * sun, .50 - .10 * sun]), skK: m(E.skK || [0, 0, 0], [.32 + .3 * sun, .36 + .1 * sun, .42]), skS: [E.skS[0] * .2, .75, E.skS[2], .012], fogA: m(E.fogA, [.20, .24, .28]), fogK: m(E.fogK, [.10 + .14 * sun, .10 + .06 * sun, .10]), far3: m(E.far3, [.34 + .2 * sun, .38 + .06 * sun, .42]), farK: max(E.farK, .010), exp: lerp(E.exp, 1.0, .7), wet: 1 };
 }
 void cos; void min; void floor;

@@ -67,7 +67,7 @@ void main(){
  vec3 em=vec3(0.);float seed=fract(vI.w),hero=step(1.,vI.w);
  if(e>0.01){float p=1.;if(K==3){float ph=fract(uTime*.55+seed+vW.x*.035);p=.12+1.5*smoothstep(.0,.05,ph)*smoothstep(.45,.10,ph);}
   if(K==5){p=.55+.45*sin(uTime*7.+vP.x*9.+seed*40.)*sin(uTime*4.3+vP.y*11.);}
-  vec3 h=vCol.rgb*vCol.rgb;if(K==10){vec3 q=floor(vP*vec3(1.05,1.05,.8)+.01);float hh=fract(sin(dot(q,vec3(12.9,78.2,37.7))+seed*91.)*43758.5);p=hh>.45?(.25+hh):.02;h=mix(h,vec3(.35,.7,1.),step(.86,hh));}if(K==11){p=.55+.45*sin(uTime*2.3+seed*30.);h*=vT.rgb;}em=h*e*vI.y*p*(K==1?mix(.25,1.3,cav):1.);c*=.2;}
+  vec3 h=vCol.rgb*vCol.rgb;if(K==10){vec3 q=floor(vP*vec3(1.05,1.05,.8)+.01);float hh=fract(sin(dot(q,vec3(12.9,78.2,37.7))+seed*91.)*43758.5);p=hh>.45?(.25+hh):.02;h=mix(h,vec3(.35,.7,1.),step(.86,hh));}if(K==11){p=.55+.45*sin(uTime*2.3+seed*30.);h*=vT.rgb;}if(K==8)h*=vT.rgb;if(K==9)h*=vU.rgb;em=h*e*vI.y*p*(K==1?mix(.25,1.3,cav):1.);c*=.2;}
  if(K==2){float f=pow(max(1.-abs(N.z),0.),2.);em+=vCol.rgb*vCol.rgb*(.10+.45*f);r=.07;m=.35;}
  if(K==7){float f=pow(max(1.-abs(N.z),0.),1.4),g2=1.-smoothstep(.25,.75,cav);em+=vCol.rgb*vCol.rgb*vec3(.22,.85,1.10)*(.035+.30*f+.10*g2)*vI.y;r=mix(r,.10,.45);}
  if(K==4){vec2 q=vW.xy*.075;float tt=uTime*.035;vec2 w=vec2(texture(uNoise,q*.5+tt).x,texture(uNoise,q*.5-tt+.4).y)-.5;float n=texture(uNoise,q+w*.55+vec2(tt*.9,0.)).x,n2=texture(uNoise,q*2.7-w*.8-vec2(0.,tt*1.3)).z;
