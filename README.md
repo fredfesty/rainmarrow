@@ -1,12 +1,12 @@
-# Bellknuckle
+# Rainmarrow
 
-A 3D street brawler in one HTML file, for everyone who ever spent all their pocket money on one more go.
+A 3D fantasy brawler in one HTML file: two heroes side by side, heavy weapons, borrowed beasts, and storms you save up for.
 
-In the city of Dunmarrow nobody goes home until the great bell, Old Agnes, rings six. Somebody has stolen her tongue. The night shift has now lasted eleven days. A tram mechanic, a baker and a parcel runner decide to go and get it back, by hand.
+It stopped raining nine summers ago, and then the sea went out and did not come back. Somebody has been collecting the rain, every drop, and keeping it in jars. Her clay soldiers have it too: break one and the rain runs out on the ground. A ferrywoman without a river, a miller made of stone and a small frog with an umbrella go upriver to take it back.
 
-**Play:** https://fredfesty.github.io/bellknuckle/
+**Play:** https://fredfesty.github.io/rainmarrow/
 
-![Title screen: the Bellknuckle logo over a rainy tram street](docs/title.jpg)
+![Title screen: the Rainmarrow logo over a harbour without a sea](docs/title.jpg)
 
 One or two players on one computer, with a keyboard, gamepads or joysticks. There are touch controls for one player as well. Gamepads, joysticks and touch have only been tried with simulated devices. To play offline, download `index.html` and double-click it. The game is saved in the browser at the start of every place.
 
@@ -15,50 +15,62 @@ One or two players on one computer, with a keyboard, gamepads or joysticks. Ther
 | Action | Player 1 | Player 2 | Gamepad |
 |---|---|---|---|
 | Move (twice to run) | W A S D | Arrows | Stick |
-| Punch | F | , | X |
-| Kick | G | . | B |
+| Strike | F | , | X |
+| Heavy | G | . | B |
 | Jump | H | / | A |
-| Overtime | R | Right Shift | Y |
+| Storm | R | Right Shift | Y |
+| Guard | T | Enter | RB |
 
-Alone, both sets work, and so do Z X C V beside the arrows. The game shows the letters printed on your own keyboard. The second player can join at any time: press 2, or Back on a pad.
+Alone, both sets work, and so do Z X C V B beside the arrows. The game shows the letters printed on your own keyboard. The second player can join at any time: press 2, or Back on a pad.
 
-Esc pauses, M mutes, 0 is full screen, 9 changes the graphics quality. Music and sound each have their own volume in Settings.
+Esc pauses, M mutes, 0 is full screen, 9 changes the graphics quality. Music and effects each have their own volume in Settings.
 
-## The night
+## Moves
 
-- **Three heroes:** Rosa Quill, who is all-round trouble, Bo Tanner, who is slow and throws people, and Ines Falk, who is fast and never on the ground.
-- **Seven places, seven bosses,** each with a scene before and after, and things that hurt whoever is standing there, them included.
-- **Combos, grabs, throws, running attacks, jump kicks** and Overtime, which knocks everybody down.
-- **Things to pick up:** spanners, bottles, shovels, pillows, and food off the floor.
-- **Easy, medium and hard.** Easy never runs out of goes.
+- **Strike** four times in a row. A **heavy** after one, two or three strikes ends the run in a different way.
+- **Hold heavy** until you shine, then let go: a mighty blow that nothing stops.
+- **Back and strike** hits whoever is behind you. **Jump and strike almost together** is a rising blow that lifts them.
+- **Jump, then strike** to swing, or **heavy** to plunge straight down. **Run and strike** to lunge, **run and heavy** to charge.
+- **Guard** stops blows from the front. At the very last moment it turns them and leaves them dizzy. From guard, strike shoves and heavy whirls.
+- **Up or down twice** rolls out of the way.
+- **Walk into someone** to grab them: hit, throw forwards, throw behind you, or slam. One pot breaks another.
 
-**Tram street, in the rain**
+## The road
 
-![Tram street](docs/street.jpg)
+- **Three heroes:** Maren Dow, with an iron-shod oar; Cairn, slow, with a millstone on a stick; Pim Sedge, quick, with an umbrella.
+- **Rain and storms:** collect the rain from broken pots in your gourd. Three measures make the biggest storm, and each hero has their own.
+- **Three beasts to borrow:** the Tumblehorn, the Bellowtoad and the Haybuck. They go home if you are knocked off too often.
+- **Dew Hour:** between two places, strike the pitcher plants just as they brim over.
+- **Six places, six bosses,** with a story before and after, then the Great Jar.
+- **Drizzle, Downpour or Deluge:** easy, medium and hard. Drizzle never runs out of goes.
 
-**The night market**
+**The Dry Harbour**
 
-![The night market by the water](docs/market.jpg)
+![Fighting on the cracked floor of a harbour](docs/harbour.jpg)
 
-**The 4:40 goods train**
+**The Sand Barge**
 
-![Fighting on a goods train in the snow](docs/train.jpg)
+![A sailing barge on wheels in the desert](docs/barge.jpg)
 
-**The glasshouse**
+**Fernhollow**
 
-![The glasshouse and its snapping plants](docs/garden.jpg)
+![A dim forest](docs/fern.jpg)
 
-**Forty winks**
+**The Potters' Steps**
 
-![A dream on a patchwork quilt](docs/dream.jpg)
+![The great kiln and its keeper](docs/kiln.jpg)
 
-**The bell foundry**
+**The Cellar of Skies**
 
-![The bell foundry](docs/foundry.jpg)
+![A cellar full of glowing jars](docs/cellar.jpg)
 
-**The clock tower**
+**The Cloud Loft**
 
-![Inside the clock tower](docs/tower.jpg)
+![The loft at the top of the mountain, and the Great Jar](docs/loft.jpg)
+
+**Dew Hour**
+
+![Two tents at night among pitcher plants](docs/dew.jpg)
 
 ## How it is made
 
@@ -66,7 +78,7 @@ No libraries, downloads, image files or sound files. The renderer, the models (s
 
 ```
 node tools/bake.mjs    # sculpt the models (after changing tools/models)
-node tools/build.mjs   # make index.html
+node tools/build.mjs   # make index.html (always before the page tests below)
 node tools/bot.mjs     # pretend players fight through every place
 node tools/play.mjs hard two   # the real page, with real key presses, start to end
 node tools/pads.mjs    # gamepads, joystick, touch, joining, saving
