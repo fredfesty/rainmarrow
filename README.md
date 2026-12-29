@@ -1,12 +1,12 @@
 # Rainmarrow
 
-A 3D fantasy brawler in one HTML file: two heroes side by side, heavy weapons, borrowed beasts, and storms you save up for.
+A 3D sword-and-sorcery brawler in one HTML file: one or two heroes, heavy weapons, beasts of war to ride, and storms you tear out of the dead and throw back at them.
 
-It stopped raining nine summers ago, and then the sea went out and did not come back. Somebody has been collecting the rain, every drop, and keeping it in jars. Her clay soldiers have it too: break one and the rain runs out on the ground. A ferrywoman without a river, a miller made of stone and a small frog with an umbrella go upriver to take it back.
+They buried a hundred kings under the Black Keep, and behind the deepest door they buried the first. One night that door opened. Vorhane, the Thirst King, climbed his own stair, drank the storms out of the sky and breathed them into the ribs of the dead. The dead took their swords and marched. The last knight of the river watch, the last smith of the giants and an outlaw of the deep wood go to take the storm back.
 
 **Play:** https://fredfesty.github.io/rainmarrow/
 
-![Title screen: the Rainmarrow logo over a harbour without a sea](docs/title.jpg)
+![Title screen: steel lettering over a burning village](docs/title.jpg)
 
 One or two players on one computer, with a keyboard, gamepads or joysticks. There are touch controls for one player as well. Gamepads, joysticks and touch have only been tried with simulated devices. To play offline, download `index.html` and double-click it. The game is saved in the browser at the start of every place.
 
@@ -31,46 +31,50 @@ Esc pauses, M mutes, 0 is full screen, 9 changes the graphics quality. Music and
 - **Hold heavy** until you shine, then let go: a mighty blow that nothing stops.
 - **Back and strike** hits whoever is behind you. **Jump and strike almost together** is a rising blow that lifts them.
 - **Jump, then strike** to swing, or **heavy** to plunge straight down. **Run and strike** to lunge, **run and heavy** to charge.
-- **Guard** stops blows from the front. At the very last moment it turns them and leaves them dizzy. From guard, strike shoves and heavy whirls.
+- **Guard** stops blows from the front. At the very last moment it turns them and leaves them stunned. From guard, strike shoves and heavy whirls.
 - **Up or down twice** rolls out of the way.
-- **Walk into someone** to grab them: hit, throw forwards, throw behind you, or slam. One pot breaks another.
+- **Walk into someone** to grab them: hit, throw forwards, throw behind you, or slam. One thrown body breaks others.
 
 ## The road
 
-- **Three heroes:** Maren Dow, with an iron-shod oar; Cairn, slow, with a millstone on a stick; Pim Sedge, quick, with an umbrella.
-- **Rain and storms:** collect the rain from broken pots in your gourd. Three measures make the biggest storm, and each hero has their own.
-- **Three beasts to borrow:** the Tumblehorn, the Bellowtoad and the Haybuck. They go home if you are knocked off too often.
-- **Dew Hour:** between two places, strike the pitcher plants just as they brim over.
-- **Six places, six bosses,** with a story before and after, then the Great Jar.
-- **Drizzle, Downpour or Deluge:** easy, medium and hard. Drizzle never runs out of goes.
+- **Three heroes:** Maren Stormward, with a longsword; Cairn Giantborn, slow, with a war hammer; Ysra Thornveil, quick, with a spear.
+- **Stolen storms:** break the dead and gather the blue lights that come out of them. Your storm gem holds three measures, and each hero has their own sorcery: a charge of drowned riders, falling mountains, or the lightning.
+- **Three beasts of war:** the Ironhorn, the Thunder drake and the Direwolf. Knock the rider off and climb on. They run if you are thrown too often.
+- **The Vigil:** between two places, strike the standing stones just as moonlight fills them.
+- **Six places, six bosses,** with a story before and after, then the Heart of Storms.
+- **Squire, Knight or Legend:** easy, medium and hard. A squire never runs out of goes.
 
-**The Dry Harbour**
+**Emberford**
 
-![Fighting on the cracked floor of a harbour](docs/harbour.jpg)
+![Fighting in a burning village at night](docs/emberford.jpg)
 
-**The Sand Barge**
+**The Dragon's Spine**
 
-![A sailing barge on wheels in the desert](docs/barge.jpg)
+![A snowy pass under the ribs of a dragon](docs/spine.jpg)
 
-**Fernhollow**
+**Blackroot**
 
-![A dim forest](docs/fern.jpg)
+![A dark, misty forest of twisted trees](docs/blackroot.jpg)
 
-**The Potters' Steps**
+**The Under-Forge**
 
-![The great kiln and its keeper](docs/kiln.jpg)
+![Furnaces with iron faces](docs/forge.jpg)
 
-**The Cellar of Skies**
+**The Hall of a Hundred Kings**
 
-![A cellar full of glowing jars](docs/cellar.jpg)
+![Statues of dead kings in blue light](docs/crypt.jpg)
 
-**The Cloud Loft**
+**The Black Keep**
 
-![The loft at the top of the mountain, and the Great Jar](docs/loft.jpg)
+![Battlements in the rain](docs/keep.jpg)
 
-**Dew Hour**
+**The Charge of the Drowned**
 
-![Two tents at night among pitcher plants](docs/dew.jpg)
+![Spectral riders charging across the battlements](docs/storm.jpg)
+
+**The Vigil**
+
+![Standing stones by moonlight](docs/vigil.jpg)
 
 ## How it is made
 
@@ -86,3 +90,5 @@ node tools/fuzz.mjs    # random keys through every screen
 ```
 
 A push to `main` publishes the committed `index.html`.
+
+The lettering is Cinzel, Cinzel Decorative and Crimson Pro, all under the SIL Open Font License.

@@ -4,7 +4,7 @@ import { makeRng, clamp, abs, sign, min, max, hypot, floor, approach, PI, sin, c
 export const DT = 1 / 60;
 export const VW = 9.4;
 const GR = 38, NONE = { x: 0, y: 0, p: 0, k: 0, j: 0, s: 0, g: 0, P: 0, K: 0, J: 0, S: 0, G: 0 };
-const BARKS = { bones: ['Water is not for drinking!', 'Halt! Or slosh!', 'Lid on!', 'You will crack me!'], pike: ['Stand back from the river!', 'What river?'], ghoul: ['Catch!', 'Hot hot hot!'], ogre: ['Mind the glaze.', 'Fragile? Me?'], reaver: ['Bottoms up.', 'Snip.'], knight: ['Tiles! Together!', 'None shall sip!'], pyre: ['Mmmf!', 'Nearly done!'] };
+const BARKS = { bones: ['The King thirsts!', 'Join us...', 'You cannot kill us twice!', 'March! March!'], pike: ['None may pass.', 'Hold the line.'], ghoul: ['Burn! Burn!', 'Catch!'], ogre: ['CRUSH!', 'Little bones...'], reaver: ['Your eyes are mine!', 'Carrion!'], knight: ['Shields up!', 'For the first king!'], pyre: ['Ash to ash...', 'Feed the fire!'] };
 export const MARK = 100 / 3;
 let ID = 1;
 export class World {

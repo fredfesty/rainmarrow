@@ -6,7 +6,7 @@ export function bot(skill, seed) {
   let s = seed * 7919 + 13; const R = () => (s = s * 16807 % 2147483647) / 2147483647; let hold = 0, plan = null, last = {}, wait = 0, still = 0, ox = 0, grab = 0, skip = 0, wind = 0, tap = null;
   return (w, p) => {
     const o = { x: 0, y: 0, p: 0, k: 0, j: 0, s: 0, g: 0, P: 0, K: 0, J: 0, S: 0 }; if (!p || p.dead) return o; const press = k => { if (!last[k]) { o[k] = 1; o[k.toUpperCase()] = 1; } }, end = () => { last = { p: o.p, k: o.k, j: o.j }; return o; }; const foes = w.foes().filter(f => abs(f.x - w.cam) < VW + 1); let T = null, bd = 1e9; for (const f of foes) { const d = abs(f.x - p.x) + abs(f.y - p.y) * 1.5 + (f.st === 'lie' ? 3 : 0); if (d < bd) { bd = d; T = f; } }
-    // the dew hour: go to whichever pitcher will be full by the time we are there
+    // the vigil: go to whichever stone will be full by the time we are there
     if (w.S.dew) { let b = null, bs = -1e9; for (const h of w.haz) { if (h.type !== 'pitcher' || h.cool > 0) continue; const d = hypot(h.x - p.x, h.y - p.y), eta = max(0, (1 - h.f) * h.per); const q = -abs(eta - d / 5.5) - d * .15 - (h.f > 1.2 ? 2 : 0); if (q > bs) { bs = q; b = h; } } if (b) { const dx = b.x - p.x, dy = b.y - p.y; if (abs(dx) > 1.6) o.x = sign(dx); else if (sign(dx) !== p.face && abs(dx) > .2) o.x = sign(dx); if (abs(dy) > .35) o.y = sign(dy); if (abs(dx) < 1.9 && abs(dy) < .6 && b.f >= 1 - (1 - skill) * .3) press('p'); } return end(); }
     // a sidestep is two quick taps
     if (tap) { tap.n--; o.y = tap.n > 5 || tap.n < 3 ? tap.d : 0; if (tap.n <= 0) tap = null; return end(); }

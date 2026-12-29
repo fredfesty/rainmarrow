@@ -58,7 +58,7 @@ function head(m, g, o) {
   return { x, z, E, K, s, H };
 }
 export const models = {
-  // Ser Maren Dow, last of the river wardens: plate, mail and a torn red cloak
+  // Maren Stormward, last of the river wardens: plate, mail and a torn red cloak
   c_maren: () => { const g = RIGS.maren, m = new Model('c_maren', opt(.021)), S = SK([.50, .29, .19]), H = HA([.66, .66, .68]), TB = C1, CK = C2; limbs(m, g, { skin: S, top: MAIL, sl: 1.9, trou: LE([.09, .055, .035]), boot: LE([.07, .04, .025]), glove: LE([.10, .06, .035]), ua: .15, el: .125, wr: .115, th: .185, kn: .145, sn: .13, shaft: .3 }); torso(m, g, { skin: S, top: MAIL, trou: MAIL, d: .26, nr: .12 });
     m.add(sunion(.08, ellipsoid(.03, 0, 2.30, .315, .43, .36), ellipsoid(.02, 0, 1.98, .275, .345, .22)), ST, .01); m.add(cap(.345, 0, 2.52, .32, 0, 1.92, .022, .012), ST, .05); m.paint(front(union(both(at(box(.3, .17, 2.44, .3, .018, .30), 0, 0, 0, -10, 0, 0)), box(.3, 0, 2.02, .3, .5, .012)), .05), GD); m.add(both(torus(.33, .0, 2.34, 'x', .095, .018)), GD); m.add(cbox(.352, 0, 2.34, .02, .016, .13, .008), GD); m.add(ring(.02, 2.64, .20, .05, 1.15), ST); m.add(ring(.02, 2.69, .205, .018, 1.15), GD);
     for (let k = 0; k < 3; k++) m.add(cone(0, 1.62 - k * .10, .335 + k * .02, .425 + k * .02, 0, 1.76 - k * .10, .30, .385, .03), ST, .012); belt(m, 0, 1.80, .30, 1.27, .055, LE([.12, .06, .03]), GD); m.add(front(rags(1.62, .86, .34, .42, 5, { fl: .20 }), .06), TB); m.add(front(at(rags(1.62, .80, .34, .42, 5, { fl: .22 }), 0, 0, 0, 0, 0, 180), -9), TB); m.paint(union(box(.42, 0, 1.18, .2, .035, .16), box(.42, 0, 1.24, .2, .10, .03)), GD);
