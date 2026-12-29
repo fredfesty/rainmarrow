@@ -9,6 +9,8 @@ else if (!gl.getExtension('EXT_color_buffer_float')) { caps.ok = false; caps.err
 else {
   gl.getExtension('OES_texture_float_linear'); gl.getExtension('EXT_float_blend');
   caps.aniso = gl.getExtension('EXT_texture_filter_anisotropic'); caps.timer = gl.getExtension('EXT_disjoint_timer_query_webgl2'); caps.par = gl.getExtension('KHR_parallel_shader_compile');
+  // Browsers on Windows draw flat values with a slow extra stage, unless the first corner of a triangle may supply them
+  const pv = Q.includes('nopv') ? null : gl.getExtension('WEBGL_provoking_vertex'); if (pv) pv.provokingVertexWEBGL(pv.FIRST_VERTEX_CONVENTION_WEBGL); caps.pv = !!pv;
   const d = gl.getExtension('WEBGL_debug_renderer_info'); caps.gpu = d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : 'unknown';
 }
 const HEAD = '#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DArray;precision highp sampler2DShadow;\n';
@@ -22,7 +24,7 @@ export class Program {
   done() { return !caps.par || gl.getProgramParameter(this.p, caps.par.COMPLETION_STATUS_KHR); }
   finish() {
     if (this.ready) return; const p = this.p;
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { const l = [gl.getShaderInfoLog(this.v), gl.getShaderInfoLog(this.f), gl.getProgramInfoLog(p)].filter(Boolean).join('\n'); throw new Error('Shader ' + this.name + ': ' + l); }
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) { const l = [gl.getShaderInfoLog(this.v), gl.getShaderInfoLog(this.f), gl.getProgramInfoLog(p)].filter(Boolean).join('\n'); throw new Error('Shader ' + this.name + ': ' + l); }
     this.u = {}; let unit = 0; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); gl.useProgram(p);
     for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i), nm = a.name.replace(/\[0\]$/, ''), l = gl.getUniformLocation(p, a.name), t = a.type; const s = { l, t, n: a.size }; if (t === gl.SAMPLER_2D || t === gl.SAMPLER_2D_ARRAY || t === gl.SAMPLER_2D_SHADOW || t === gl.SAMPLER_3D || t === gl.SAMPLER_CUBE) { s.unit = unit; gl.uniform1i(l, unit++); } this.u[nm] = s; }
     this.ready = true;
@@ -63,7 +65,7 @@ export function fbo(colors, depth, { layer, mip = 0 } = {}) {
   colors.forEach((c, i) => { if (c.layers) gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, c.t, mip, layer || 0); else gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, c.t, mip); });
   if (depth) gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, depth.t, 0);
   if (colors.length) gl.drawBuffers(colors.map((_, i) => gl.COLOR_ATTACHMENT0 + i)); else { gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); }
-  const s = gl.checkFramebufferStatus(gl.FRAMEBUFFER); if (s !== gl.FRAMEBUFFER_COMPLETE) throw new Error('framebuffer incomplete 0x' + s.toString(16) + ' ' + colors.map(c => c.fmt));
+  const s = gl.checkFramebufferStatus(gl.FRAMEBUFFER); if (s !== gl.FRAMEBUFFER_COMPLETE && !gl.isContextLost()) throw new Error('framebuffer incomplete 0x' + s.toString(16) + ' ' + colors.map(c => c.fmt));
   const r = colors[0] || depth; return { f, w: Math.max(1, r.w >> mip), h: Math.max(1, r.h >> mip) };
 }
 export const freeFbo = f => { if (f) gl.deleteFramebuffer(f.f); };
