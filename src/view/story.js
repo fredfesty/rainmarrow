@@ -31,7 +31,7 @@ export class Story {
   }
   // text over the picture. I.go: next line, I.skip: how long the skip button has been held (0..1)
   text(dt, keys, skip) {
-    const ui = this.ui, g = ui.g, W = ui.W, l = this.line; ui.rect(0, 0, W, 46, '#060404'); ui.rect(0, 674, W, 46, '#060404'); if (!l) return; this.lt += dt; const n = l[1].length, ch = floor(this.lt * CPS), v = VOICE[l[0]], b = floor(this.lt * 12); if (ch < n && b !== this.bl) { this.bl = b; if (l[1][ch] !== ' ') this.snd(v ? 'talk' + floor(Math.random() * 3) : 'type', v ? { base: 'talk0', rate: v[1] } : {}); }
+    const ui = this.ui, g = ui.g, W = ui.W, l = this.line; ui.rect(0, 0, W, 46, '#060404'); ui.rect(0, 674, W, 46, '#060404'); if (!l) return; this.lt += dt; const n = l[1].length, ch = floor(this.lt * CPS), v = VOICE[l[0]], b = floor(this.lt * 12); if (ch < n && b !== this.bl) { this.bl = b; if (l[1][ch] !== ' ') this.snd('type'); }
     const w = min(980, W - 60), x = (W - w) / 2, sz = 23, h = 46 + ui.wrap(l[1], 0, 0, w - 90, sz, { measure: true, lh: 33 }), y = 668 - h;
     if (v) { ui.card(x, y, w, h); { const z = 25, nw = ui.width(v[0], z, true) + 40; ui.card(x + 28, y - 22, nw, 38, { c: v[2] }); ui.text(v[0], x + 48, y + 6, z, { big: true, c: C.cream }); } ui.wrap(l[1], x + 40, y + 44, w - 90, sz, { chars: ch, lh: 33 }); } else { ui.card(x, y, w, h, { k: 14, c: C.card }); ui.wrap(l[1], x + 40, y + 40, w - 90, sz, { chars: ch, lh: 33, c: C.cream }); }
     if (ch >= n && floor(ui.t * 2.4) % 2) { g.fillStyle = v ? C.red : C.gold; g.beginPath(); g.moveTo(x + w - 34, y + h - 24); g.lineTo(x + w - 18, y + h - 24); g.lineTo(x + w - 26, y + h - 13); g.fill(); }

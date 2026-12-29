@@ -78,7 +78,7 @@ Esc pauses, M mutes, 0 is full screen, 9 changes the graphics quality. Music and
 
 ## How it is made
 
-No libraries, downloads, image files or sound files. The renderer, the models (sculpted from formulas), the animation, the music and the sounds are all code in this repository.
+No libraries, downloads or image files. The renderer, the models (sculpted from formulas), the animation and the music are all code in this repository. The sound effects are mixed from real recordings, all in the public domain: see [sounds/SOURCES.md](sounds/SOURCES.md).
 
 ```
 node tools/bake.mjs    # sculpt the models (after changing tools/models)
