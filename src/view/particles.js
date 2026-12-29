@@ -1,0 +1,33 @@
+// CPU particles and short-lived lights. Everything visual only, so plain Math.random is fine here.
+import { FX } from '../gfx/renderer.js';
+import { trs, sin, cos, exp, lerp, sat, TAU, PI, abs, min, max, floor } from '../core/math.js';
+const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
+export class Particles {
+  constructor() { this.p = []; this.l = []; this.c = []; this.d = []; this.shake = 0; this.max = 2600; }
+  clear() { this.p.length = this.l.length = this.c.length = this.d.length = 0; this.shake = 0; }
+  add(o) { if (this.p.length >= this.max) return; this.p.push(Object.assign({ z: 0, vx: 0, vy: 0, vz: 0, t: 0, life: 1, s0: 1, s1: 1, w: 1, rot: 0, vr: 0, r: 1, g: 1, b: 1, a: 1, drag: 0, grav: 0, seed: Math.random(), layer: 1, soft: 0, p1: 0, p2: 0, delay: 0, fade: 1 }, o)); }
+  light(x, y, z, rad, r, g, b, life, air = 1) { if (this.l.length < 90) this.l.push({ x, y, z, rad, r, g, b, life, t: 0, air }); }
+  ring(x, y, s, r, g, b, life = .45, z = .1) { this.add({ k: FX.RING, x, y, z, s0: s * .25, s1: s, life, r, g, b, layer: 1, soft: 0, ease: 1, p1: min(.13, .30 / s), p2: 1 }); }
+  warp(x, y, s, k, life = .5) { if (this.d.length < 24) this.d.push({ x, y, s, k, life, t: 0 }); }
+  sparks(x, y, n, sp, col, o = {}) { const z0 = o.z || 0; for (let i = 0; i < n; i++) { const a = o.a !== undefined ? o.a + (Math.random() - .5) * (o.spread ?? 1) : rnd(TAU), v = sp * rnd(.25, 1); this.add({ k: FX.SPARK, x, y, z: z0 + rnd(0, .4), vx: cos(a) * v + (o.vx || 0), vy: sin(a) * v + (o.vy || 0), vz: rnd(-.45, .55) * v * .6, life: rnd(.18, .55) * (o.life || 1), s0: rnd(.22, .55) * (o.s || 1), s1: .06, w: .10, r: col[0], g: col[1], b: col[2], drag: 3.2, layer: 2, streak: 1, seed: 0 }); } }
+  // full explosion, s about 1 for a small craft
+  boom(x, y, s, o = {}) {
+    const z = o.z || 0;    const vx = o.vx || 0, vy = o.vy || 0, hot = o.col || [1, 1, 1], n = min(9, 2 + floor(s * 2.4)); this.shake = max(this.shake, min(1, s * .16)); this.add({ k: FX.FLASH, x, y, z: z + .9, s0: s * 2.6, s1: s * 3.4, life: .13, r: 3.4, g: 2.7, b: 1.9, a: 1, layer: 2, rot: rnd(TAU), fade: 1 }); this.light(x, y, z + 1.6, 5 + s * 4.2, 30 * s ** .6 * hot[0], 13 * s ** .6 * hot[1], 4.4 * s ** .6 * hot[2], .28 + s * .10, .8);
+    for (let i = 0; i < n; i++) { const a = rnd(TAU), d = i ? rnd(.15, .75) * s : 0, q = i ? rnd(.65, 1.15) : 1.25; this.add({ k: FX.FIRE, x: x + cos(a) * d, y: y + sin(a) * d, z: z + rnd(.2, 1), vz: rnd(.6, 2.2), vx: vx * .4 + cos(a) * rnd(1.2) * s, vy: vy * .4 + sin(a) * rnd(1.2) * s, life: rnd(.50, .85) * (.8 + s * .22), s0: s * 1.25 * q, s1: s * 1.85 * q, rot: rnd(TAU), vr: rnd(-.6, .6), delay: i ? rnd(.16) * s ** .5 : 0, p2: rnd(1.0, 1.5), r: hot[0], g: hot[1], b: hot[2], a: 1, soft: .7, seed: Math.random() }); }
+    this.sparks(x, y, floor(8 + s * 10), 11 + s * 5, [2.6, 1.3, .45], { vx: vx * .5, vy: vy * .5, z }); for (let i = 0; i < 3 + s * 5; i++) { const a = rnd(TAU), v = rnd(1, 5) * s ** .5; this.add({ k: FX.EMBER, x, y, z: z + rnd(.6), vx: cos(a) * v + vx * .3, vy: sin(a) * v + vy * .3, vz: rnd(-1, 1.5), life: rnd(.6, 1.6), s0: rnd(.07, .14), s1: .03, r: 2.6, g: 1.0, b: .25, drag: 1.1, layer: 2 }); }
+    this.ring(x, y, 1.6 + s * 2.1, .85, .50, .28, .32 + s * .08, z + .4); if (s > .9) this.warp(x, y, 2 + s * 2.6, .030 * min(1.6, s), .42); if (o.chunks !== false) this.chunks(x, y, floor(1.5 + s * 2.6), s, vx, vy, o.parts, z);
+  }
+  chunks(x, y, n, s, vx = 0, vy = 0, parts = ['wheel', 'g_plate', 'g_urchin', 'g_tar'], z = 0) { for (let i = 0; i < n && this.c.length < 70; i++) { const a = rnd(TAU), v = rnd(2.5, 9) * s ** .4; this.c.push({ m: parts[floor(rnd(parts.length))], x, y, z: z + rnd(.2, .8), z0: z, vx: cos(a) * v + vx * .5, vy: sin(a) * v + vy * .5, vz: rnd(4, 11), ax: rnd(-9, 9), ay: rnd(-9, 9), az: rnd(-9, 9), rx: rnd(6), ry: rnd(6), rz: rnd(6), s: rnd(.5, 1), t: 0, life: rnd(.7, 1.7), hot: Math.random() < .6 ? 1 : 0, tr: 0 }); } }
+  update(dt) {
+    const P = this.p; let n = 0; for (let i = 0; i < P.length; i++) { const p = P[i]; if (p.delay > 0) { p.delay -= dt; P[n++] = p; continue; } p.t += dt; if (p.t >= p.life) continue; if (p.drag) { const k = exp(-p.drag * dt); p.vx *= k; p.vy *= k; p.vz *= k; } if (p.grav) p.vz -= p.grav * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.rot += p.vr * dt; P[n++] = p; } P.length = n;
+    this.l = this.l.filter(l => (l.t += dt) < l.life); this.d = this.d.filter(d => (d.t += dt) < d.life); this.shake *= exp(-dt * 5.5);
+    for (const c of this.c) { c.t += dt; c.vz -= 24 * dt; if (c.z < c.z0 + .15 && c.vz < 0) { c.vz *= -.4; c.vx *= .6; c.vy *= .6; c.ax *= .5; c.ay *= .5; } c.x += c.vx * dt; c.y += c.vy * dt; c.z += c.vz * dt; c.rx += c.ax * dt; c.ry += c.ay * dt; c.rz += c.az * dt; if (c.hot && (c.tr -= dt) < 0 && c.t < .8) { c.tr = .035; this.add({ k: FX.FIRE, x: c.x, y: c.y, z: c.z, life: .38, s0: c.s * .9, s1: c.s * .5, rot: rnd(TAU), p2: 1.1, a: .8, seed: Math.random(), soft: .4 }); } } this.c = this.c.filter(c => c.t < c.life);
+  }
+  draw(R, x0, y0, dt) {
+    for (const p of this.p) { if (p.delay > 0) continue; const t = p.t / p.life, e = p.ease ? 1 - (1 - t) ** 2.6 : t, s = lerp(p.s0, p.s1, e); if (abs(p.x - x0) > 40 || abs(p.y - y0) > 34) continue; if (p.rain) { R.fx(p.layer, p.k, p.x, p.y, p.z, p.s0, p.w, Math.atan2(p.vz, p.vx), t, p.r, p.g, p.b, p.a, p.seed, 0, 1); continue; } if (p.flat) { R.fx(p.layer, p.k, p.x, p.y, p.z, s, s, 0, t, p.r, p.g, p.b, p.a, p.seed, p.p1); continue; } if (p.k === FX.SPARK) { const v = Math.hypot(p.vx, p.vy), L = min(1.6, .06 + v * .022) * (p.streak ? 1 : 1) * (1 - t * .5); R.fx(p.layer, p.k, p.x, p.y, p.z, max(.05, L * p.s0 * 2.2), .035 + .02 * p.s0, Math.atan2(p.vy, p.vx), t, p.r * (1 - t), p.g * (1 - t) * (1 - t * .3), p.b * (1 - t) * (1 - t * .5), p.a, p.seed, v > .1 ? p.vz / v : 0, 0, 0); continue; } const f = p.k === FX.FIRE || p.k === FX.SMOKE || p.k === FX.RING ? 1 : p.k === FX.MOTE || p.k === FX.EMBER || p.k === FX.BUBBLE ? sat(t * 6) * sat((1 - t) * 3) : (1 - t); R.fx(p.layer, p.k, p.x, p.y, p.z, s, s, p.rot, t, p.r, p.g, p.b, p.a * f, p.seed, p.p1, p.p2, p.soft); }
+    for (const l of this.l) { const t = l.t / l.life, k = (1 - t) ** 1.7; R.light(l.x, l.y, l.z, l.rad, l.r * k, l.g * k, l.b * k, l.air); }
+    for (const d of this.d) { const t = d.t / d.life, e = 1 - (1 - t) ** 2.5; R.distort(d.x, d.y, .5, .3 + d.s * e, d.k * (1 - t), 0, 0); }
+    for (const c of this.c) R.mesh(c.m, trs(c.x, c.y, c.z, c.rz, c.ry, c.rx, c.s), { seed: .3, tint: c.tint, tint2: c.tint2, glow: c.glow, vx: c.vx * dt, vy: c.vy * dt, vz: c.vz * dt, flash: c.hot ? max(0, .5 - c.t) : 0, fade: c.life - c.t < .3 ? (c.life - c.t) / .3 : 1 });
+  }
+}
+export { rnd };

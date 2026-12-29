@@ -1,0 +1,4 @@
+// Pictures of the stages: node tools/stage.mjs '[[stage, x, {opts}, "file.jpg"], ...]' [w h]
+import { open } from './shot.mjs'; import { execSync } from 'node:child_process';
+const [list, w = 1280, h = 720, skip] = process.argv.slice(2), page = 'stage.html'; if (!skip) execSync('node tools/build.mjs -q', { env: { ...process.env, ENTRY: 'tools/stageview.js', OUT: page }, stdio: 'inherit' });
+const g = await open({ page, w: +w, h: +h }); for (const [i, x, o, f] of JSON.parse(list)) try { console.log(f, JSON.stringify(await g.eval(`V.go(${i},${x},${JSON.stringify(o)})`))); await g.shot(f); } catch (e) { console.log(e.message); } const L = [...new Set(g.logs.filter(l => !/ReadPixels/.test(l)))]; if (L.length) console.log(L.join('\n').slice(0, 2500)); g.close(); setTimeout(() => process.exit(0), 300);
