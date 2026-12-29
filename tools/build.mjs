@@ -19,6 +19,6 @@ export function bundle(entry) {
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === (await import('node:path')).resolve(process.argv[1])) {
   const quiet = process.argv.includes('-q'), { z } = await pack(quiet), js = bundle(process.env.ENTRY || 'src/main.js'), html = readFileSync(join(ROOT, 'src/index.html'), 'utf8');
-  const fonts = [['Slab', 400, 'slab'], ['Card', 700, 'card']].map(([n, w, f]) => { const d = join(ROOT, 'assets/fonts', f + '.woff2'); return `@font-face{font-family:${n};font-weight:400 900;src:url(data:font/woff2;base64,${readFileSync(d).toString('base64')}) format('woff2')}`; }).join('\n');
+  const fonts = [['Slab', 400, 'slab'], ['Card', 700, 'card'], ['Logo', 900, 'logo']].map(([n, w, f]) => { const d = join(ROOT, 'assets/fonts', f + '.woff2'); return `@font-face{font-family:${n};font-weight:400 900;src:url(data:font/woff2;base64,${readFileSync(d).toString('base64')}) format('woff2')}`; }).join('\n');
   const out = html.replace('/*FONTS*/', () => fonts).replace('/*GAME*/', () => js.replace(/<\/script/g, '<\\/script')).replace('/*ASSETS*/', () => z.toString('base64')); writeFileSync(join(ROOT, process.env.OUT || 'index.html'), out); if (!quiet) console.log(`index.html ${(out.length / 1e6).toFixed(2)} MB`);
 }
