@@ -27,7 +27,7 @@ export const TALE = {
   ],
 };
 // everybody hits the Great Jar together
-TALE.strike = [{ set: 'loft', x: 114, cam: [114.4, -10.5, 3.0, 114, 9, 4.7, .62], cast: { maren: [111.4, 4.6, 1, 'hips'], cairn: [116.9, 5.0, -1, 'fold'], pim: [113.2, 2.6, 1, 'stand'], mother: [119.6, 3.6, -1, 'think'] }, lines: [] }];
+TALE.strike = [{ set: 'loft', x: 114, cam: [114.4, -11.5, 3.2, 114, 9, 3.9, .68], cast: { maren: [111.4, 4.6, 1, 'hips'], cairn: [116.9, 5.0, -1, 'fold'], pim: [113.2, 2.6, 1, 'stand'], mother: [119.6, 3.6, -1, 'think'] }, lines: [] }];
 // credits run over this one
 TALE.last = [{ set: 'sea', x: 17, brolly: 1, cam: [17, -12.6, 3.6, 17.2, 5, 2.6, .60], cast: { maren: [22.6, 3.0, 1, 'point'], cairn: [11.2, 4.2, 1, 'fold'], pim: [24.8, 2.6, -1, 'brolly'], mother: [8.6, 3.4, 1, 'hips'] }, lines: [] }];
 export const CREDITS = [['Maren Dow', 'rows people over the river again. They wave.'], ['Cairn', 'went back to his field. He bakes on Thursdays, if it is wet.'], ['Pim Sedge', 'is nine now. The umbrella has a hole in it. She says it is her best one.'], ['Mother Ewer', 'keeps one jar, on the window sill. There is a flower in it.']];
